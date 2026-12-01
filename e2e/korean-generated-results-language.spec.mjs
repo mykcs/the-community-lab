@@ -42,43 +42,37 @@ test('homepage marks every visible Korean text node and keeps source-link names'
   }
 });
 
-for (const viewport of [
-  { width: 1440, height: 900 },
-  { width: 440, height: 956 },
-]) {
-  test(`both original-demo results keep Korean guest names readable at ${viewport.width}px`, async ({ page }) => {
-    await page.setViewportSize(viewport);
-    for (const [season, count] of [[1, 8], [2, 6]]) {
-      await page.goto('/the-community-lab/');
-      await page.locator(`#start-s${season}`).click();
-      await expect(page.locator('#quiz-heading [lang=ko]')).toHaveText('한국어 · 자체 제작 예시');
-      expect(await untaggedVisibleKorean(page)).toEqual([]);
-      for (let i = 0; i < count; i++) {
-        await page.locator('.answer-option').first().click();
-        await page.locator('#quiz-next').click();
-      }
-      await expect(page.locator('#result-view')).toBeVisible();
-      const directory = page.locator('#result-content .guest-social-person');
-      const expectedGuests = GUEST_SOCIAL_DIRECTORY.filter(guest => guest.season === season);
-      await expect(directory).toHaveCount(expectedGuests.length);
-      for (const [index, guest] of expectedGuests.entries()) {
-        const person = directory.nth(index);
-        const koreanName = person.locator('strong span[lang=ko]');
-        await expect(koreanName).toHaveText(guest.stage_name_ko);
-        const nameId = await koreanName.getAttribute('id');
-        const links = person.locator('.guest-social-links a');
-        await expect(links).toHaveCount(guest.accounts.length * 2);
-        for (const link of await links.all()) {
-          const refs = (await link.getAttribute('aria-labelledby'))?.split(/\s+/) ?? [];
-          expect(refs[0]).toBe(nameId);
-          for (const id of refs) {
-            expect(await page.locator(`[id="${id}"]`).count()).toBe(1);
-          }
+test('both original-demo results keep Korean guest names readable on the configured device', async ({ page }) => {
+  for (const [season, count] of [[1, 8], [2, 6]]) {
+    await page.goto('/the-community-lab/');
+    await page.locator(`#start-s${season}`).click();
+    await expect(page.locator('#quiz-heading [lang=ko]')).toHaveText('한국어 · 자체 제작 예시');
+    expect(await untaggedVisibleKorean(page)).toEqual([]);
+    for (let i = 0; i < count; i++) {
+      await page.locator('.answer-option').first().click();
+      await page.locator('#quiz-next').click();
+    }
+    await expect(page.locator('#result-view')).toBeVisible();
+    const directory = page.locator('#result-content .guest-social-person');
+    const expectedGuests = GUEST_SOCIAL_DIRECTORY.filter(guest => guest.season === season);
+    await expect(directory).toHaveCount(expectedGuests.length);
+    for (const [index, guest] of expectedGuests.entries()) {
+      const person = directory.nth(index);
+      const koreanName = person.locator('strong span[lang=ko]');
+      await expect(koreanName).toHaveText(guest.stage_name_ko);
+      const nameId = await koreanName.getAttribute('id');
+      const links = person.locator('.guest-social-links a');
+      await expect(links).toHaveCount(guest.accounts.length * 2);
+      for (const link of await links.all()) {
+        const refs = (await link.getAttribute('aria-labelledby'))?.split(/\s+/) ?? [];
+        expect(refs[0]).toBe(nameId);
+        for (const id of refs) {
+          expect(await page.locator(`[id="${id}"]`).count()).toBe(1);
         }
       }
-      expect(await untaggedVisibleKorean(page)).toEqual([]);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-      expect(overflow).toBeLessThanOrEqual(1);
     }
-  });
-}
+    expect(await untaggedVisibleKorean(page)).toEqual([]);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
+  }
+});

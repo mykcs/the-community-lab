@@ -52,7 +52,6 @@ for (const season of [2, 1]) {
 }
 
 test('S1 six-step scale is grouped by direction on desktop but stays a single readable column on mobile', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/the-community-lab/questionnaire/?season=1');
   const choices = page.locator('.full-choice');
   // First S1 questions use four options. Navigate to a real six-option
@@ -79,21 +78,20 @@ test('S1 six-step scale is grouped by direction on desktop but stays a single re
     const rect = el.getBoundingClientRect();
     return { x: rect.x, y: rect.y, width: rect.width };
   }));
-  for (let i = 1; i < 3; i++) {
-    expect(positions[i].x).toBe(positions[0].x);
-    expect(positions[i].y).toBeGreaterThan(positions[i - 1].y);
+  const { width } = page.viewportSize();
+  if (width <= 630) {
+    for (let i = 1; i < positions.length; i++) {
+      expect(positions[i].x).toBe(positions[0].x);
+      expect(positions[i].y).toBeGreaterThan(positions[i - 1].y);
+    }
+  } else {
+    for (let i = 1; i < 3; i++) {
+      expect(positions[i].x).toBe(positions[0].x);
+      expect(positions[i].y).toBeGreaterThan(positions[i - 1].y);
+    }
+    for (let i = 3; i < 6; i++) expect(positions[i].x).toBeGreaterThan(positions[0].x);
   }
-  for (let i = 3; i < 6; i++) expect(positions[i].x).toBeGreaterThan(positions[0].x);
-  await page.setViewportSize({ width: 440, height: 956 });
-  const narrow = await choices.evaluateAll(elements => elements.map(el => {
-    const rect = el.getBoundingClientRect();
-    return { x: rect.x, y: rect.y };
-  }));
-  for (let i = 1; i < narrow.length; i++) {
-    expect(narrow[i].x).toBe(narrow[0].x);
-    expect(narrow[i].y).toBeGreaterThan(narrow[i - 1].y);
-  }
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(440);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 });
 
 
@@ -123,7 +121,6 @@ for (const season of [1, 2]) {
 }
 
 test('S2 radio options expose one keyboard tab stop, arrow keys select a source value and back navigation retains it', async ({ page }) => {
-  await page.setViewportSize({ width: 440, height: 956 });
   await page.goto('/the-community-lab/questionnaire/?season=2');
   const group = page.getByRole('radiogroup', { name: /请选择一个/ });
   await expect(group).toBeVisible();
@@ -145,7 +142,7 @@ test('S2 radio options expose one keyboard tab stop, arrow keys select a source 
   await revisit.nth(1).focus();
   await page.keyboard.press('ArrowDown'); // Wrap to the first source value.
   await expect(revisit.nth(0)).toHaveAttribute('aria-checked', 'true');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(440);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
 });
 
 test('S1 four-option keyboard navigation follows desktop columns and mobile source order', async ({ page }) => {
