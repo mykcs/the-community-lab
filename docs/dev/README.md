@@ -27,3 +27,7 @@ Do not start hosting bills, data collection, OAuth/database writes or publicatio
 This table maps the existing project authorities, not a certification of all pages.
 
 Feature-level goals and protected semantics: [Feature Design](../design/features/README.md). This file retains its existing ownership and history.
+
+## Recurring engineering and performance review
+
+Every **30 calendar days**, review current reliability, duplicated work, loading and interaction performance, media transfer, and build/maintenance costs; every **90 days**, deepen the review with representative user journeys and comparable measurements. Investigate confirmed regressions promptly. Implement only evidence-backed improvements; preserve content accuracy, accessibility, privacy, existing tests and release gates. Record measured results (or a justified no-change outcome) and next review date separately from delivered changes. Do not force code changes, new dependencies, hosted builds or deployments merely to satisfy the cadence.
