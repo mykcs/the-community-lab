@@ -63,7 +63,7 @@ test('Only the unified Pages workflow deploys; translation review still has its 
   assert.doesNotMatch(translationWorkflow, /deploy-pages|upload-pages-artifact|pages:\s*write/);
 });
 
-test('browser acceptance runs both engines at desktop/mobile without publishing the site', () => {
+test('browser acceptance uses the primary desktop, tablet and phone without publishing the site', () => {
   assert.match(browserWorkflow, /name: Browser acceptance/);
   assert.match(browserWorkflow, /pull_request:/);
   assert.match(browserWorkflow, /['"]full-questionnaire-app\.mjs['"]/);
@@ -81,8 +81,8 @@ test('browser acceptance runs both engines at desktop/mobile without publishing 
   assert.match(config, /width: 1440, height: 900/);
   assert.match(config, /width: 440, height: 956/);
   assert.match(config, /COMMUNITY_DEPLOY_TARGET: 'github-pages'/);
-  assert.match(config, /name: 'standards-webkit-desktop'/);
-  assert.match(config, /name: 'standards-webkit-mobile'/);
+  assert.match(config, /name: 'tablet-webkit'[\s\S]*?browserName: 'webkit'[\s\S]*?width: 1376, height: 1032[\s\S]*?deviceScaleFactor: 2/);
+  assert.match(config, /name: 'phone-webkit'[\s\S]*?browserName: 'webkit'[\s\S]*?width: 440, height: 956[\s\S]*?deviceScaleFactor: 3/);
   assert.match(browserWorkflow, /name: community-browser-\$\{\{ github.event.pull_request.head.sha \|\| github.sha \}\}/);
   assert.match(browserWorkflow, /ref: \$\{\{ github.event.pull_request.head.sha \|\| github.sha \}\}/);
 });

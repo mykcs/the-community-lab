@@ -1,4 +1,4 @@
-name: Browser acceptance · desktop and 440x956
+name: Browser acceptance · desktop, tablet and phone
 
 on:
   pull_request:

@@ -29,21 +29,33 @@ export default defineConfig({
   projects: [
     {
       name: 'desktop-chromium',
-      use: { browserName: 'chromium', viewport: { width: 1440, height: 900 } },
-    },
-    {
-      // A responsive browser simulation, not a claim of physical-device testing.
-      name: 'iphone-18-pro-max-440x956',
       use: {
         browserName: 'chromium',
+        viewport: { width: 1440, height: 900 },
+        ...(process.platform === 'darwin' ? { channel: 'chrome' } : {}),
+      },
+    },
+    {
+      name: 'tablet-webkit',
+      testMatch: '**/{site-design,questionnaire,agent-reader,home-brand-landmark,option-value-accessibility}.spec.mjs',
+      use: {
+        browserName: 'webkit',
+        viewport: { width: 1376, height: 1032 },
+        deviceScaleFactor: 2,
+        isMobile: true,
+        hasTouch: true,
+      },
+    },
+    {
+      name: 'phone-webkit',
+      use: {
+        browserName: 'webkit',
         viewport: { width: 440, height: 956 },
         deviceScaleFactor: 3,
         isMobile: true,
         hasTouch: true,
       },
     },
-    { name: 'standards-webkit-desktop', testMatch: '**/site-design.spec.mjs', use: { browserName: 'webkit', viewport: { width: 1440, height: 900 } } },
-    { name: 'standards-webkit-mobile', testMatch: '**/site-design.spec.mjs', use: { browserName: 'webkit', viewport: { width: 440, height: 956 } } },
   ],
   webServer: {
     command: webServerCommand,
