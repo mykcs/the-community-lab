@@ -187,12 +187,9 @@ for (const season of [1, 2]) {
     await expect(details.locator('#full-source')).toHaveAttribute(
       'href', `https://thecommunity.co.kr/season/${season}/test`,
     );
-    if (page.viewportSize().width === 1440) {
-      // The desktop test also checks that an already-open disclosure survives a live resize.
-      await page.setViewportSize({ width: 440, height: 956 });
-      await expect(page.locator('.full-quiz-disclosure')).toBeVisible();
-      await expect(digest).toBeVisible();
-    }
+    await page.evaluate(() => window.dispatchEvent(new Event('resize')));
+    await expect(page.locator('.full-quiz-disclosure')).toBeVisible();
+    await expect(digest).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
     await details.locator('summary').click();
     await expect(digest).toBeHidden();

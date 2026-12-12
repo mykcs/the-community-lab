@@ -50,3 +50,6 @@
 code,pre{font-family:var(--font-code);font-size:var(--type-caption);line-height:var(--leading-body)}
 
 strong,b{font-weight:var(--weight-bold)}
+
+.jump-to-task { position: fixed; top: var(--space-4); left: var(--space-4); z-index: 100; color: CanvasText; background: Canvas; padding: var(--space-3) var(--space-4); outline: 2px solid currentColor; }
+.jump-to-task:not(:focus) { transform: translateY(-200%); }

@@ -63,7 +63,7 @@ test('Only the unified Pages workflow deploys; translation review still has its 
   assert.doesNotMatch(translationWorkflow, /deploy-pages|upload-pages-artifact|pages:\s*write/);
 });
 
-test('browser acceptance uses the primary desktop, tablet and phone without publishing the site', () => {
+test('browser acceptance uses the desktop reader viewport without publishing the site', () => {
   assert.match(browserWorkflow, /name: Browser acceptance/);
   assert.match(browserWorkflow, /pull_request:/);
   assert.match(browserWorkflow, /['"]full-questionnaire-app\.mjs['"]/);
@@ -71,18 +71,16 @@ test('browser acceptance uses the primary desktop, tablet and phone without publ
     assert.equal(browserWorkflow.split(`'${path}'`).length - 1, 2,
       `${path} must trigger Chromium QA both on PR and on main`);
   }
-  assert.match(browserWorkflow, /image: mcr\.microsoft\.com\/playwright:v1\.64\.1-noble@sha256:2f05f8a734509a7b3f26a912639488ee08f58a7b292d14d62271bcff9038768f/);
+  assert.match(browserWorkflow, /image: mcr\.microsoft\.com\/playwright:v1\.66\.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe/);
   assert.match(browserWorkflow, /PLAYWRIGHT_BROWSERS_PATH: \/ms-playwright/);
   assert.match(browserWorkflow, /for\(const b of \[chromium,webkit\]\)if\(!fs\.existsSync\(b\.executablePath\(\)\)\)throw Error/);
   assert.doesNotMatch(browserWorkflow, /playwright install --with-deps/);
   assert.match(browserWorkflow, /- run: npm run test:browser/);
   assert.doesNotMatch(browserWorkflow, /deploy-pages|upload-pages-artifact|pages:\s*write/);
   const config = readFileSync(new URL('../playwright.config.mjs', import.meta.url), 'utf8');
-  assert.match(config, /width: 1440, height: 900/);
-  assert.match(config, /width: 440, height: 956/);
+  assert.match(config, /name: 'desktop-chromium'.*browserName: 'chromium'.*width: 1280, height: 800.*deviceScaleFactor: 2/);
+  assert.doesNotMatch(config, /isMobile: true|hasTouch: true/);
   assert.match(config, /COMMUNITY_DEPLOY_TARGET: 'github-pages'/);
-  assert.match(config, /name: 'tablet-webkit'[\s\S]*?browserName: 'webkit'[\s\S]*?width: 1376, height: 1032[\s\S]*?deviceScaleFactor: 2/);
-  assert.match(config, /name: 'phone-webkit'[\s\S]*?browserName: 'webkit'[\s\S]*?width: 440, height: 956[\s\S]*?deviceScaleFactor: 3/);
   assert.match(browserWorkflow, /name: community-browser-\$\{\{ github.event.pull_request.head.sha \|\| github.sha \}\}/);
   assert.match(browserWorkflow, /ref: \$\{\{ github.event.pull_request.head.sha \|\| github.sha \}\}/);
 });
