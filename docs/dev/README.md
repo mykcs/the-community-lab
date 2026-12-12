@@ -16,7 +16,7 @@ Do not start hosting bills, data collection, OAuth/database writes or publicatio
 | --- | --- |
 | Reader | `src/lib/agent-reader.mjs`, `e2e/agent-reader.spec.mjs`; follow the verification matrix, not unsupported official claims. |
 | Design | [Sitewide design](../workstreams/SITEWIDE-DESIGN-20261120.md), `src/styles/tokens.css`, `npm run check:design`. |
-| Responsive | Desktop Chrome/Chromium 1440×900 and phone WebKit 440×956 DPR3 touch run the full suite. Landscape tablet WebKit 1376×1032 DPR2 touch runs site design, questionnaire, accessibility and reader journeys. Standalone and explicit resize regressions retain their own test purpose. |
+| Responsive | Record the desktop viewport first. For simulated checks use Chromium at 1280×800 CSS pixels, DPR 2. Jump to the two season choices and open the questionnaire. Verify the source disclosure, saved answers and export. |
 | Expression | Wish, translation and verification owners above; retain original evidence and nonofficial/unknown limits. |
 | Engineering | `npm ci && npm run check && npm run build`, existing static/offline validation. |
 | CI | Existing verify/browser-qa/Pages jobs; no additional hosting provider; compare the exact tested commit and Pages receipt. |

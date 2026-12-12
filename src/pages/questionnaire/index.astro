@@ -118,19 +118,27 @@ const embedded = JSON.stringify(pack).replace(/</g, '\\u003c').replace(/\u2028/g
       .full-actions{display:flex;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-8)}
       .full-actions .button{font-size:var(--type-meta)}
       .full-footer{border-top:1px solid var(--line);padding:var(--space-8) var(--gutter);font-size:var(--type-meta);color:#929ba6;line-height:var(--leading-reading)}
+      @media(min-width:631px) and (max-height:860px){
+        .full-shell:has(#full-quiz:not([hidden])){padding-top:var(--space-4)}
+        .full-quiz-top,.full-quiz-actions{margin:var(--space-3) 0}
+        .full-progress{margin:var(--space-2) 0 var(--space-4)}
+        .full-question h1{margin:var(--space-3) 0 var(--space-4)}
+        .full-quiz-disclosure,.full-question-zh{margin-bottom:var(--space-3)}
+      }
       @media(max-width:630px){
         .full-choices[data-option-count="6"],.full-choices[data-option-count="4"],.full-choices[data-option-count="2"]{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
 .full-shell{padding-top:var(--space-4)}.full-lead{padding-top:var(--space-8)}.full-lead h1{font-size:var(--type-display-small)}.full-season-grid,.full-summary{grid-template-columns:1fr}.full-season{min-height:170px}.full-quiz-disclosure{padding:var(--space-2) var(--space-3);margin-bottom:var(--space-2);line-height:var(--leading-body)}.full-progress{margin-bottom:var(--space-5)}.full-review-tools{margin:0 0 var(--space-6);padding:var(--space-3)}.full-review-tools button{padding:0 var(--space-3)}.full-question h1{font-size:var(--type-section);margin:var(--space-3) 0 var(--space-4)}.full-translation{padding-top:var(--space-3)}.full-question-zh{font-size:var(--type-subheading);line-height:var(--leading-compact);margin:var(--space-2) 0 var(--space-3)}.full-quiz-actions{margin:var(--space-3) 0}.full-quiz-actions button{min-width:0;padding:0 var(--space-3)}.full-nav{gap:var(--space-3)}.full-choice{padding:var(--space-3);min-height:72px}.full-choices{gap:var(--space-2);margin:var(--space-3) 0 var(--space-4)}.full-quiz-top{align-items:flex-start;flex-wrap:wrap;margin:var(--space-2) 0 var(--space-4)}.full-quiz-backup{justify-content:flex-start}}
     </style>
   </head>
   <body>
+    <a class="jump-to-task" href="#full-main">跳到试填内容</a>
     <div class="grain" aria-hidden="true"></div>
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href={base} aria-label="THE COMMUNITY LAB. 同频实验室首页"><span class="brand-symbol" aria-hidden="true"><span></span></span><span class="brand-name">THE COMMUNITY <strong>LAB.</strong><small>同频实验室</small></span></a>
         <nav class="full-nav" aria-label="本页导航"><a href={base}>返回首页</a><a href={`${base}translation-review/`}>查看译审原稿</a><a href="https://github.com/mykcs/the-community-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
       </header>
-      <main class="full-shell">
+      <main class="full-shell" id="full-main" tabindex="-1">
         <div class="full-top"><span class="full-kicker">124 SOURCE QUESTIONS / 非官方公开试填</span><span class="full-kicker"><span lang="ko">한국어</span> → 中文 AI 初译</span></div>
         <section id="full-select" class="full-pane" aria-labelledby="full-title">
           <div class="full-lead"><h1 id="full-title" tabindex="-1">已观测题目，<br/><em>先试填。</em></h1><p>第一季 87 题、第二季 37 题，来自当前公开客户端已观察到的题目。你可以直接作答；韩文放在前面，中文为未经人工复核的 AI 初译。这里不提供官方计分，也不会把答案拿去匹配嘉宾。</p></div>

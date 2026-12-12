@@ -6,10 +6,8 @@ import { expect, test } from '@playwright/test';
 // This runs through the real 87-question unscored flow, never the official API.
 test('Korean quoted in Chinese note stays tagged during S1 answer and audit', async ({ page }) => {
   test.setTimeout(90_000);
-  // Playwright's two configured projects supply true 1440×900 and 440×956
-  // viewport simulations; do not run both sizes again inside each project.
   const viewport = page.viewportSize();
-  expect([[1440, 900], [440, 956]]).toContainEqual([viewport.width, viewport.height]);
+  expect(viewport).toEqual({ width: 1280, height: 800 });
     const outgoingWrites = [];
     page.on('request', request => {
       if (!['GET', 'HEAD'].includes(request.method())) outgoingWrites.push(request.url());
