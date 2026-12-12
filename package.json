@@ -9,7 +9,7 @@
     "test:browser": "playwright test",
     "audit:reproduction": "node scripts/audit-reproduction.mjs",
     "check": "npm test && npm run audit:reproduction && npm run check:design && astro check",
-    "build": "npm run check:design && astro build && node scripts/stage-review-pages.mjs && node scripts/check-site-design.mjs --built",
+    "build": "npm run check:design && astro build && node scripts/stage-review-pages.mjs && node scripts/check-site-design.mjs --built && node scripts/check-built-site.mjs",
     "dev": "astro dev",
     "preview": "astro preview",
     "check:design": "node scripts/check-site-design.mjs",
@@ -21,6 +21,7 @@
     "tailwindcss": "4.3.5"
   },
   "devDependencies": {
+    "parse5": "8.1.1",
     "@astrojs/check": "0.9.12",
     "@playwright/test": "1.66.0",
     "axe-core": "4.11.0",
