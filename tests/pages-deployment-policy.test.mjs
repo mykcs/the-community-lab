@@ -75,7 +75,7 @@ test('browser acceptance uses the desktop reader viewport without publishing the
   assert.match(browserWorkflow, /PLAYWRIGHT_BROWSERS_PATH: \/ms-playwright/);
   assert.match(browserWorkflow, /for\(const b of \[chromium,webkit\]\)if\(!fs\.existsSync\(b\.executablePath\(\)\)\)throw Error/);
   assert.doesNotMatch(browserWorkflow, /playwright install --with-deps/);
-  assert.match(browserWorkflow, /- run: npm run test:browser/);
+  assert.match(browserWorkflow, /^      - run: npm run test:browser -- --workers=4$/m);
   assert.doesNotMatch(browserWorkflow, /deploy-pages|upload-pages-artifact|pages:\s*write/);
   const config = readFileSync(new URL('../playwright.config.mjs', import.meta.url), 'utf8');
   assert.match(config, /name: 'desktop-chromium'.*browserName: 'chromium'.*width: 1280, height: 800.*deviceScaleFactor: 2/);

@@ -37,7 +37,8 @@ jobs:
         run: |
           node -e "const fs=require('node:fs');const {chromium,webkit}=require('playwright');for(const b of [chromium,webkit])if(!fs.existsSync(b.executablePath()))throw Error('Missing locked browser: '+b.executablePath())"
       - run: npm run build
-      - run: npm run test:browser
+      # Schedule independent spec files on the same runner and preview server.
+      - run: npm run test:browser -- --workers=4
 
       - name: Upload exact candidate browser report
         if: always()
