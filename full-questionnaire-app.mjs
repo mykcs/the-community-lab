@@ -128,10 +128,10 @@ function selectSeason() {
     const complete = Boolean(session?.receipt && !session.reviewMode && !pending &&
       answered === pack.seasons[season].length);
     document.querySelector(`[data-season-progress="${season}"]`).textContent = complete
-      ? `本页已完成 ${answered} / ${pack.seasons[season].length} · 查看本机答题记录 ↗`
+      ? `本页已完成 ${answered} / ${pack.seasons[season].length} · 查看本机答题记录`
       : answered
-        ? `本页已答 ${answered} / ${pack.seasons[season].length}${pending ? ` · ${pending} 道译文需重新确认` : ''}${unknown ? ` · ${unknown} 道历史译文未知` : ''} · 继续 ↗`
-        : '开始已观测题目试填 ↗';
+        ? `本页已答 ${answered} / ${pack.seasons[season].length}${pending ? ` · ${pending} 道译文需重新确认` : ''}${unknown ? ` · ${unknown} 道历史译文未知` : ''} · 继续`
+        : '开始已观测题目试填';
   }
   view('select');
 }
@@ -209,7 +209,9 @@ function render() {
     ko.lang = display.koreanLabel === null ? 'zh-CN' : 'ko';
     copy.append(ko, make('span', 'full-choice-zh', display.zh));
     if (display.hint) copy.append(localizedOptionHint('span', 'full-choice-hint', display.hint));
-    btn.append(mark, copy);
+    const indicator = make('span', 'full-choice-indicator');
+    indicator.setAttribute('aria-hidden', 'true');
+    btn.append(mark, copy, indicator);
     btn.addEventListener('click', () => {
       cancelPendingImport();
       active.answers[q.id] = choice.value;
@@ -265,7 +267,7 @@ function render() {
   }
   $('full-prev').disabled = active.index === 0;
   $('full-next').disabled = !Object.hasOwn(active.answers, q.id) || active.needsReview?.has(q.id);
-  $('full-next').textContent = active.index === questions.length - 1 ? '完成本季答题 →' : '确认，继续 →';
+  $('full-next-label').textContent = active.index === questions.length - 1 ? '完成本季答题' : '确认，继续';
   $('full-review-tools').hidden = !active.reviewMode;
   $('full-jump-position').max = String(questions.length);
   $('full-jump-position').value = String(active.index + 1);
@@ -532,6 +534,23 @@ async function importProgress(file) {
   } finally {
     if (pendingImportRequest === requestId) pendingImportRequest = 0;
   }
+}
+
+// Touch browsers may apply :active only when a tap turns into a click.
+// Show the press while the finger is down and leave activation to the browser.
+let touchedControl = null;
+document.addEventListener('pointerdown', event => {
+  if (event.pointerType !== 'touch' || !event.isPrimary) return;
+  touchedControl?.classList.remove('is-touch-pressed');
+  touchedControl = event.target.closest?.('.full-nav a, .full-season:enabled, .full-choice, .full-pane .button:enabled');
+  touchedControl?.classList.add('is-touch-pressed');
+});
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  document.addEventListener(type, event => {
+    if (event.pointerType !== 'touch' || !event.isPrimary) return;
+    touchedControl?.classList.remove('is-touch-pressed');
+    touchedControl = null;
+  });
 }
 
 document.querySelectorAll('[data-start-season]').forEach(button => {

@@ -23,9 +23,6 @@ const embedded = JSON.stringify(pack).replace(/</g, '\\u003c').replace(/\u2028/g
     <style is:global>
       .full-shell{max-width:var(--width-content);margin:auto;padding:var(--space-12) var(--gutter) var(--space-24)}
       .full-top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);flex-wrap:wrap}
-      .full-nav{display:flex;gap:var(--space-5);align-items:center;color:#c1c6cf;font-size:var(--type-meta)}
-      .full-nav a{display:inline-flex;align-items:center;min-height:44px}
-      .full-nav a:hover{color:var(--red)}
       .full-kicker{font-size:var(--type-meta);color:var(--red);font-weight:var(--weight-bold);letter-spacing:.15em}
       .full-pane[hidden]{display:none!important}
       .full-lead{padding:var(--space-16) 0 var(--space-8);border-bottom:1px solid var(--line)}
@@ -36,30 +33,87 @@ const embedded = JSON.stringify(pack).replace(/</g, '\\u003c').replace(/\u2028/g
       .full-warning strong{color:#ffb5ad;font-size:var(--type-meta)}
       .full-warning p{color:#e1c6c7;font-size:var(--type-meta);line-height:var(--leading-reading);margin:var(--space-2) 0 0}
       .full-season-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-8)}
-      .full-season{border:1px solid #5b5156;background:linear-gradient(135deg,#34303a,#1c232b);padding:var(--space-6) var(--space-6);text-align:left;color:var(--text);min-height:200px;display:flex;flex-direction:column;align-items:start;gap:var(--space-3)}
-      .full-season:hover{border-color:var(--red);background:#353039}
+      .full-season {
+        border: 1px solid #5b5156;
+        background: var(--season-surface, #2e2933);
+        padding: var(--space-6);
+        text-align: left;
+        color: var(--text);
+        min-height: 200px;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        gap: var(--space-3);
+        transition: background-color .16s ease, border-color .16s ease;
+      }
+      .full-season[data-start-season="1"] { --season-surface: #222c37; }
       .full-season:disabled{cursor:wait;opacity:.65}
       .full-boot-status{margin:var(--space-4) 0 0;padding:var(--space-3) var(--space-4);border-left:3px solid #8495ac;background:#202936;color:#dae3ed;font-size:var(--type-meta);line-height:var(--leading-reading)}
       .full-boot-status[hidden]{display:none!important}
       .full-boot-status a{color:#ffbaad;text-decoration:underline;text-underline-offset:3px}
       .full-season small{color:#ffb4a5;letter-spacing:.1em;font-size:var(--type-meta)}
       .full-season strong{font-size:var(--type-card);letter-spacing:-.05em}
-      .full-season span{color:#adb4bd;font-size:var(--type-meta);line-height:var(--leading-body)}
-      .full-season b{font-size:var(--type-meta);color:#f1d5c9;margin-top:auto}
+      .full-season > span{color:#adb4bd;font-size:var(--type-meta);line-height:var(--leading-body)}
+      .full-season-action {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        width: 100%;
+        margin-top: auto;
+        padding-top: var(--space-3);
+        border-top: 1px solid #ffffff25;
+        color: #f1d5c9;
+        font-size: var(--type-meta);
+      }
       .full-local{margin:var(--space-5) 0;color:#8e98a5;font-size:var(--type-meta);line-height:var(--leading-reading)}
       .full-resume{border:1px solid #46515e;background:#1b222b;padding:var(--space-4) var(--space-5);margin:var(--space-6) 0;max-width:var(--width-wide-reading)}
       .full-resume p{font-size:var(--type-meta);color:#b1bac6;line-height:var(--leading-reading);margin:var(--space-2) 0 0}
       .full-feedback{font-size:var(--type-meta);color:#ffd0b7;line-height:var(--leading-body);min-height:1.7em}
       .full-resume button{font-size:var(--type-meta)}
-      .full-quiz-top{display:flex;gap:var(--space-3);justify-content:space-between;align-items:center;margin:var(--space-5) 0 var(--space-10)}
-      .full-quiz-backup{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);align-items:center;justify-content:flex-end}
+      .full-quiz-top {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: start;
+        column-gap: var(--space-3);
+        margin: var(--space-5) 0 var(--space-6);
+      }
+      .full-quiz-backup { display: flex; flex-wrap: wrap; gap: var(--space-1); justify-content: flex-end; }
+      .full-quiz-top .full-feedback { grid-column: 1 / -1; margin: 0; min-height: 0; }
       .full-quiz-disclosure{border-left:3px solid #ff7468;background:#2d252c;color:#ead3d0;padding:var(--space-3) var(--space-4);margin:0 0 var(--space-6);font-size:var(--type-meta);line-height:var(--leading-reading)}
-      .full-muted-button{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;color:#c1c7cf;font-size:var(--type-meta);padding:var(--space-3) 0}
-      .full-muted-button:hover{color:var(--red)}
-      .full-muted-button:disabled{opacity:.5;cursor:not-allowed}
-      .full-progress-head{display:flex;justify-content:space-between;gap:var(--space-3);align-items:center;font-size:var(--type-meta);color:#b8bec8}
-      .full-progress-head strong{color:#ffb4a5}
-      .full-progress{display:block;width:100%;height:4px;margin:var(--space-3) 0 var(--space-12);accent-color:var(--red)}
+      .full-quiz-top .button {
+        min-height: 44px;
+        gap: var(--space-2);
+        padding: var(--space-1) var(--space-2);
+        text-align: start;
+      }
+      .full-quiz-top .button[hidden] { display: none; }
+      .full-progress-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: var(--space-1) var(--space-3);
+        font-size: var(--type-meta);
+        font-variant-numeric: tabular-nums;
+        color: #b8bec8;
+      }
+      .full-progress-head strong { color: var(--red2); }
+      .full-progress {
+        appearance: none;
+        display: block;
+        width: 100%;
+        height: var(--space-1);
+        margin: var(--space-2) 0 var(--space-12);
+        border: 0;
+        border-radius: var(--space-1);
+        overflow: hidden;
+        background: #38414d;
+        color: var(--red);
+      }
+      .full-progress::-webkit-progress-bar { background: #38414d; }
+      .full-progress::-webkit-progress-value { background: var(--red); }
+      .full-progress::-moz-progress-bar { background: var(--red); }
       .full-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
       .full-review-tools{display:flex;align-items:center;gap:var(--space-2) var(--space-3);flex-wrap:wrap;background:#1b222b;border:1px solid #485565;padding:var(--space-4) var(--space-4);margin:calc(-1 * var(--space-6)) 0 var(--space-8)}
       .full-review-tools[hidden]{display:none!important}
@@ -78,12 +132,72 @@ const embedded = JSON.stringify(pack).replace(/</g, '\\u003c').replace(/\u2028/g
       .full-choices[data-option-count="6"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,auto));grid-auto-flow:column}
       .full-choices[data-option-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,auto));grid-auto-flow:column}
       .full-choices[data-option-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .full-choice{display:flex;gap:var(--space-4);align-items:center;width:100%;min-height:74px;padding:var(--space-4) var(--space-5);text-align:left;color:var(--text);background:#1b222b;border:1px solid #414852}
-      .full-choice:focus-visible{outline:2px solid #ffb4a5;outline-offset:2px}
-      .full-choice:hover{border-color:#b9857d}.full-choice[aria-checked=true]{background:#392b31;border-color:var(--red);box-shadow:inset 3px 0 var(--red)}
-      .full-choice-mark{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;border:1px solid #7b8692;font-size:var(--type-meta);color:#c5cad0}
-      .full-choice[aria-checked=true] .full-choice-mark{background:var(--red);color:#101319;border-color:var(--red)}
-      .full-choice-copy{display:flex;flex-direction:column;gap:var(--space-1);min-width:0;word-break:keep-all}
+      .full-choice {
+        display: grid;
+        grid-template-columns: var(--space-8) minmax(0, 1fr) var(--space-4);
+        gap: var(--space-3);
+        align-items: center;
+        width: 100%;
+        min-height: 74px;
+        padding: var(--space-4);
+        text-align: left;
+        color: var(--text);
+        background: #1b222b;
+        border: 1px solid #5b6775;
+        border-radius: 3px;
+        transition: background-color .16s ease, border-color .16s ease;
+      }
+      .full-choice:focus-visible { outline-offset: 2px; }
+      .full-choice-mark {
+        display: grid;
+        place-items: center;
+        height: var(--space-8);
+        border: 1px solid #7b8692;
+        border-radius: 50%;
+        color: #c5cad0;
+        font-size: var(--type-meta);
+      }
+      .full-choice-copy {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+      .full-choice-indicator {
+        display: grid;
+        place-items: center;
+        width: var(--space-4);
+        height: var(--space-4);
+        border: 1px solid #8995a2;
+        border-radius: 50%;
+      }
+      .full-choice[aria-checked="true"] {
+        background: #392b31;
+        border-color: var(--red);
+        box-shadow: inset 3px 0 var(--red);
+      }
+      .full-choice[aria-checked="true"] .full-choice-mark { color: var(--red2); border-color: var(--red2); }
+      .full-choice[aria-checked="true"] .full-choice-indicator { background: var(--red); border-color: var(--red); }
+      .full-choice[aria-checked="true"] .full-choice-indicator::after {
+        content: "";
+        width: 5px;
+        height: 8px;
+        border: solid #17151b;
+        border-width: 0 2px 2px 0;
+        transform: translateY(-1px) rotate(45deg);
+      }
+      @media (hover: hover) {
+        .full-season:hover:enabled { border-color: #c48d83; background: #36313b; }
+        .full-choice:hover { border-color: #c48d83; background: #262e39; }
+        .full-choice[aria-checked="true"]:hover { border-color: var(--red2); background: #433139; }
+      }
+      .full-season:is(:active, .is-touch-pressed):enabled,
+      .full-choice:is(:active, .is-touch-pressed),
+      .full-choice[aria-checked="true"]:is(:active, .is-touch-pressed) {
+        border-color: var(--red);
+        background: #4b343b;
+      }
       .full-choice-ko{font:var(--weight-medium) var(--type-caption)/var(--leading-compact) var(--ko)}.full-choice-zh{color:#e1e6eb;font-size:var(--type-caption);line-height:var(--leading-compact)}.full-choice-hint{color:#a7b2bf;font-size:var(--type-meta);line-height:var(--leading-compact)}
       .full-quiz-actions{display:flex;justify-content:space-between;gap:var(--space-3);margin:var(--space-8) 0}
       .full-quiz-actions button{min-width:122px}
@@ -120,7 +234,9 @@ const embedded = JSON.stringify(pack).replace(/</g, '\\u003c').replace(/\u2028/g
       .full-footer{border-top:1px solid var(--line);padding:var(--space-8) var(--gutter);font-size:var(--type-meta);color:#929ba6;line-height:var(--leading-reading)}
       @media(max-width:630px){
         .full-choices[data-option-count="6"],.full-choices[data-option-count="4"],.full-choices[data-option-count="2"]{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}
-.full-shell{padding-top:var(--space-4)}.full-lead{padding-top:var(--space-8)}.full-lead h1{font-size:var(--type-display-small)}.full-season-grid,.full-summary{grid-template-columns:1fr}.full-season{min-height:170px}.full-quiz-disclosure{padding:var(--space-2) var(--space-3);margin-bottom:var(--space-2);line-height:var(--leading-body)}.full-progress{margin-bottom:var(--space-5)}.full-review-tools{margin:0 0 var(--space-6);padding:var(--space-3)}.full-review-tools button{padding:0 var(--space-3)}.full-question h1{font-size:var(--type-section);margin:var(--space-3) 0 var(--space-4)}.full-translation{padding-top:var(--space-3)}.full-question-zh{font-size:var(--type-subheading);line-height:var(--leading-compact);margin:var(--space-2) 0 var(--space-3)}.full-quiz-actions{margin:var(--space-3) 0}.full-quiz-actions button{min-width:0;padding:0 var(--space-3)}.full-nav{gap:var(--space-3)}.full-choice{padding:var(--space-3);min-height:72px}.full-choices{gap:var(--space-2);margin:var(--space-3) 0 var(--space-4)}.full-quiz-top{align-items:flex-start;flex-wrap:wrap;margin:var(--space-2) 0 var(--space-4)}.full-quiz-backup{justify-content:flex-start}}
+        #full-season-tag { flex-basis: 100%; }
+        .full-shell{padding-top:var(--space-4)}.full-lead{padding-top:var(--space-8)}.full-lead h1{font-size:var(--type-display-small)}.full-season-grid,.full-summary{grid-template-columns:1fr}.full-season{min-height:170px}.full-quiz-disclosure{padding:var(--space-2) var(--space-3);margin-bottom:var(--space-2);line-height:var(--leading-body)}.full-progress{margin-bottom:var(--space-5)}.full-review-tools{margin:0 0 var(--space-6);padding:var(--space-3)}.full-review-tools button{padding:0 var(--space-3)}.full-question h1{font-size:var(--type-section);margin:var(--space-3) 0 var(--space-4)}.full-translation{padding-top:var(--space-3)}.full-question-zh{font-size:var(--type-subheading);line-height:var(--leading-compact);margin:var(--space-2) 0 var(--space-3)}.full-quiz-actions{margin:var(--space-3) 0}.full-quiz-actions button{min-width:0;padding:0 var(--space-3)}.full-choice{padding:var(--space-3);min-height:72px}.full-choices{margin:var(--space-3) 0 var(--space-4)}.full-quiz-top{margin:var(--space-2) 0 var(--space-4)}
+      }
     </style>
   </head>
   <body>
@@ -128,7 +244,11 @@ const embedded = JSON.stringify(pack).replace(/</g, '\\u003c').replace(/\u2028/g
     <div class="page-shell">
       <header class="site-header">
         <a class="brand" href={base} aria-label="THE COMMUNITY LAB. 同频实验室首页"><span class="brand-symbol" aria-hidden="true"><span></span></span><span class="brand-name">THE COMMUNITY <strong>LAB.</strong><small>同频实验室</small></span></a>
-        <nav class="full-nav" aria-label="本页导航"><a href={base}>返回首页</a><a href={`${base}translation-review/`}>查看译审原稿</a><a href="https://github.com/mykcs/the-community-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+        <nav class="full-nav" aria-label="本页导航">
+          <a href={base}><span class="control-icon" aria-hidden="true">←</span> 返回首页</a>
+          <a href={`${base}translation-review/`}>查看译审原稿</a>
+          <a class="nav-github" href="https://github.com/mykcs/the-community-lab" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
       </header>
       <main class="full-shell">
         <div class="full-top"><span class="full-kicker">124 SOURCE QUESTIONS / 非官方公开试填</span><span class="full-kicker"><span lang="ko">한국어</span> → 中文 AI 初译</span></div>
@@ -147,8 +267,8 @@ const embedded = JSON.stringify(pack).replace(/</g, '\\u003c').replace(/\u2028/g
           </noscript>
           <p id="full-boot-status" class="full-boot-status" role="status">正在启动本机答题功能。如果这里一直显示，说明答题脚本尚未成功运行；请刷新页面重试，或先<a href={base}>返回首页</a>。在启动成功前，季别按钮和导入功能保持禁用，不会读取或上传答案。</p>
           <div class="full-season-grid">
-            <button type="button" class="full-season" data-start-season="2" disabled><small>SEASON 02 / 37 QUESTIONS</small><strong>第二季 · 看不见的手</strong><span>37 道双选题 · 韩文原文 + 中文 AI 初译</span><b data-season-progress="2">开始已观测题目试填 ↗</b></button>
-            <button type="button" class="full-season" data-start-season="1" disabled><small>SEASON 01 / 87 QUESTIONS</small><strong>第一季 · 价值观探索</strong><span>87 道四选／六选题 · 韩文原文 + 中文 AI 初译</span><b data-season-progress="1">开始已观测题目试填 ↗</b></button>
+            <button type="button" class="full-season" data-start-season="2" disabled><small>SEASON 02 / 37 QUESTIONS</small><strong>第二季 · 看不见的手</strong><span>37 道双选题 · 韩文原文 + 中文 AI 初译</span><b class="full-season-action"><span data-season-progress="2">开始已观测题目试填</span> <span class="control-icon" aria-hidden="true">→</span></b></button>
+            <button type="button" class="full-season" data-start-season="1" disabled><small>SEASON 01 / 87 QUESTIONS</small><strong>第一季 · 价值观探索</strong><span>87 道四选／六选题 · 韩文原文 + 中文 AI 初译</span><b class="full-season-action"><span data-season-progress="1">开始已观测题目试填</span> <span class="control-icon" aria-hidden="true">→</span></b></button>
           </div>
           <div class="full-resume"><button id="full-import" class="button button-outline" type="button" disabled>从本机 JSON 恢复答题进度 ↑</button><input id="full-import-file" type="file" accept=".json,application/json" hidden /><p>做题途中可以主动下载进度文件，刷新后再从这里恢复。也兼容本网站之前下载的完整答题记录。如导入会删除或覆盖本页已答选择，系统会先要求确认；若 AI 中文译文已更新，会保留原答案版本并要求你重新阅读题目、逐题确认。本站不会上传文件，但它包含你的私人观点；若浏览器下载目录由 iCloud Drive、OneDrive 等服务自动同步，备份仍可能进入云端。请使用受保护的私人保存位置，切勿公开分享。</p><p id="full-import-status" class="full-feedback" role="status" aria-live="polite"></p></div>
           <p class="full-local">隐私：答案默认只存在于当前页面内存，不上传服务器、不发给第三方、不自动持久保存。两季可在本页暂停和继续；刷新或关闭会清空内存进度。尚有未备份的新答案时，支持此功能的浏览器会在离开前提醒，但提醒不等于自动保存。只有你主动下载本机 JSON 文件，才可以在以后手动恢复；浏览器发起下载不等于文件已保存，请检查文件确实存在并手动确认备份，再离开页面。下载目录可能由设备的云同步服务自动备份；本站无法控制这一行为，请自行核对保存位置。</p>
@@ -156,8 +276,15 @@ const embedded = JSON.stringify(pack).replace(/</g, '\\u003c').replace(/\u2028/g
 
         <section id="full-quiz" class="full-pane" hidden aria-labelledby="full-ko">
           <p class="full-quiz-disclosure" role="note">非官方试填 · 中文 AI 初译未经真人双语审校；非营利许可由用户报告，许可原件未独立核验。没有官方计分或嘉宾匹配；答案不自动上传。下载文件可能由设备同步至云盘。</p>
-          <div class="full-quiz-top"><button id="full-exit" class="full-muted-button" type="button">← 暂停 / 返回选择</button><span class="full-kicker" id="full-season-tag"></span><div class="full-quiz-backup"><button id="full-save" class="full-muted-button" type="button" disabled hidden>↓ 下载本机进度 JSON</button><button id="full-confirm-progress-backup" class="full-muted-button" type="button" hidden>我已确认文件保存 ✓</button><span id="full-save-status" class="full-feedback" role="status" aria-live="polite"></span></div></div>
-          <div class="full-progress-head"><span id="full-position">第 01 / 37 题</span><strong id="full-count">已答 0 / 37</strong></div>
+          <div class="full-quiz-top">
+            <button id="full-exit" class="button button-outline" type="button"><span class="control-icon" aria-hidden="true">←</span> 暂停 / 返回选择</button>
+            <div class="full-quiz-backup">
+              <button id="full-save" class="button button-text" type="button" disabled hidden><span class="control-icon" aria-hidden="true">↓</span> 下载本机进度 JSON</button>
+              <button id="full-confirm-progress-backup" class="button button-outline" type="button" hidden>我已确认文件保存 <span class="control-icon" aria-hidden="true">✓</span></button>
+            </div>
+            <span id="full-save-status" class="full-feedback" role="status" aria-live="polite"></span>
+          </div>
+          <div class="full-progress-head"><span class="full-kicker" id="full-season-tag"></span><span id="full-position">第 01 / 37 题</span><strong id="full-count">已答 0 / 37</strong></div>
           <progress id="full-progress" class="full-progress" value="0" max="37" aria-label="本季作答进度"></progress>
           <p id="full-announcement" class="full-sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
           <div id="full-review-tools" class="full-review-tools" aria-label="已完成答卷的本机修订工具" hidden>
@@ -165,7 +292,10 @@ const embedded = JSON.stringify(pack).replace(/</g, '\\u003c').replace(/\u2028/g
             <p>只在修改已完成答卷或核对更新译文时开放；新答卷仍按顺序作答。这是本站本机编辑功能，不代表官网允许跳题。<span id="full-jump-status" class="full-feedback" role="status" aria-live="polite"></span></p>
           </div>
           <div class="full-question"><span class="full-group" id="full-group"></span><h1 id="full-ko" lang="ko" tabindex="-1"></h1><div class="full-translation">中文 · AI 初译，未经独立韩中复核</div><p class="full-question-zh" id="full-zh"></p><p id="full-reader-note" class="full-reader-note" role="note" hidden></p><p class="full-local" id="full-choice-prompt"></p><div id="full-choices" class="full-choices" role="radiogroup" aria-labelledby="full-ko full-zh full-choice-prompt"></div>
-            <div class="full-quiz-actions"><button id="full-prev" class="button button-outline" type="button">← 上一题</button><button id="full-next" class="button button-primary" type="button" disabled>确认，继续 →</button></div>
+            <div class="full-quiz-actions">
+              <button id="full-prev" class="button button-outline" type="button"><span class="control-icon" aria-hidden="true">←</span> 上一题</button>
+              <button id="full-next" class="button button-primary" type="button" disabled><span id="full-next-label">确认，继续</span> <span class="control-icon" aria-hidden="true">→</span></button>
+            </div>
             <details class="full-evidence"><summary>来源与版本证据（展开查看）</summary><div class="full-evidence-body"><p>本题来源：<a id="full-source" target="_blank" rel="noopener noreferrer">公开客户端同季题目</a>。题序依据该版本客户端的可核查展示位置；这不证明所有官方版本或服务端结果一致。页面不会向原站发送答案。</p><p>本页锁定的客户端 JS SHA-256 与资料观测日期：<code id="full-source-fingerprint"></code>。这不是官方题库或计分版本号。</p><p><a id="full-report-translation" href="https://github.com/mykcs/the-community-lab/issues/new" target="_blank" rel="noopener noreferrer">报告这道题的中文翻译问题（只带公开题号） ↗</a>。GitHub Issue 是公开的，需自行登录；请勿填写自己的真实答案、私人观点或身份资料。建议不等于独立韩中审校通过。</p></div></details>
           </div>
         </section>
